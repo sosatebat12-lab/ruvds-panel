@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+env/
+.env
+data/*.db
+*.log
+backend/*.pem
+backend/*.key
+backend/*.crt
+.DS_Store
+Thumbs.db
