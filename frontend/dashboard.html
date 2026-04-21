@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Panel — Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                <rect x="4" y="8" width="40" height="32" rx="4" stroke="var(--accent)" stroke-width="2"/>
+                <rect x="12" y="16" width="8" height="8" rx="1" fill="var(--accent)" opacity="0.6"/>
+                <rect x="24" y="16" width="8" height="8" rx="1" fill="var(--accent)" opacity="0.8"/>
+                <circle cx="40" cy="12" r="3" fill="var(--accent)"/>
+            </svg>
+            <span class="sidebar-title">Server Panel</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="overview">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                Обзор
+            </a>
+            <a href="#" class="nav-item" data-page="services">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+                Сервисы
+            </a>
+            <a href="#" class="nav-item" data-page="processes">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                </svg>
+                Процессы
+            </a>
+            <a href="#" class="nav-item" data-page="files">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+                Файлы
+            </a>
+            <a href="#" class="nav-item" data-page="firewall">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                Фаервол
+            </a>
+            <a href="#" class="nav-item" data-page="logs">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                Логи
+            </a>
+            <a href="#" class="nav-item" data-page="users">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                Пользователи
+            </a>
+            <a href="#" class="nav-item" data-page="updates">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 4 23 10 17 10"/>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                </svg>
+                Обновления
+            </a>
+            <a href="#" class="nav-item" data-page="audit">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                Аудит
+            </a>
+            <a href="#" class="nav-item" data-page="settings">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                Настройки
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="btn-logout" onclick="logout()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                Выйти
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+            <h2 class="page-title">Обзор</h2>
+            <div class="topbar-right">
+                <div class="server-status">
+                    <span class="status-dot online"></span>
+                    <span id="serverStatusText">Online</span>
+                </div>
+                <div class="user-info">
+                    <span id="currentUsername">admin</span>
+                    <div class="user-avatar">A</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Pages -->
+        <div class="page-content">
+            <!-- Overview Page -->
+            <div id="page-overview" class="page active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">CPU</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                <rect x="4" y="4" width="16" height="16" rx="2"/>
+                                <rect x="9" y="9" width="6" height="6"/>
+                                <line x1="9" y1="1" x2="9" y2="4"/>
+                                <line x1="15" y1="1" x2="15" y2="4"/>
+                                <line x1="9" y1="20" x2="9" y2="23"/>
+                                <line x1="15" y1="20" x2="15" y2="23"/>
+                                <line x1="20" y1="9" x2="23" y2="9"/>
+                                <line x1="20" y1="14" x2="23" y2="14"/>
+                                <line x1="1" y1="9" x2="4" y2="9"/>
+                                <line x1="1" y1="14" x2="4" y2="14"/>
+                            </svg>
+                        </div>
+                        <div class="stat-value" id="cpuValue">0%</div>
+                        <div class="stat-bar"><div class="stat-fill" id="cpuBar" style="width:0%"></div></div>
+                        <div class="stat-detail" id="cpuDetail">0 ядер</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Память</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                <rect x="2" y="6" width="20" height="12" rx="2"/>
+                                <line x1="6" y1="10" x2="6" y2="14"/>
+                                <line x1="10" y1="10" x2="10" y2="14"/>
+                                <line x1="14" y1="10" x2="14" y2="14"/>
+                                <line x1="18" y1="10" x2="18" y2="14"/>
+                            </svg>
+                        </div>
+                        <div class="stat-value" id="memValue">0 GB</div>
+                        <div class="stat-bar"><div class="stat-fill" id="memBar" style="width:0%; background: var(--warning)"></div></div>
+                        <div class="stat-detail" id="memDetail">0 / 0 GB</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Диск</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                <path d="M22 12H2"/>
+                                <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+                                <line x1="6" y1="16" x2="6.01" y2="16"/>
+                                <line x1="10" y1="16" x2="10.01" y2="16"/>
+                            </svg>
+                        </div>
+                        <div class="stat-value" id="diskValue">0 GB</div>
+                        <div class="stat-bar"><div class="stat-fill" id="diskBar" style="width:0%; background: var(--danger)"></div></div>
+                        <div class="stat-detail" id="diskDetail">0 / 0 GB</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Сеть</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                            </svg>
+                        </div>
+                        <div class="stat-value" id="netValue">0 KB/s</div>
+                        <div class="stat-detail" id="netDetail">↑ 0 ↓ 0</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Информация о сервере</h3>
+                        </div>
+                        <div class="card-body">
+                            <table class="info-table" id="serverInfoTable">
+                                <tr><td>Хостнейм</td><td id="infoHostname">—</td></tr>
+                                <tr><td>ОС</td><td id="infoOS">—</td></tr>
+                                <tr><td>Ядро</td><td id="infoKernel">—</td></tr>
+                                <tr><td>Архитектура</td><td id="infoArch">—</td></tr>
+                                <tr><td>Аптайм</td><td id="infoUptime">—</td></tr>
+                                <tr><td>Загрузка (1/5/15 мин)</td><td id="infoLoad">—</td></tr>
+                                <tr><td>IP-адрес</td><td id="infoIP">—</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Быстрые действия</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="quick-actions">
+                                <button class="btn-action" onclick="confirmAction('reboot')">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="23 4 23 10 17 10"/>
+                                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                                    </svg>
+                                    Перезагрузка
+                                </button>
+                                <button class="btn-action btn-danger" onclick="confirmAction('shutdown')">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+                                        <line x1="12" y1="2" x2="12" y2="12"/>
+                                    </svg>
+                                    Выключение
+                                </button>
+                                <button class="btn-action" onclick="installUpdates()">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7 10 12 15 17 10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                    Обновить систему
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Area -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Использование ресурсов</h3>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="legend-dot" style="background:var(--accent)"></span> CPU</span>
+                            <span class="legend-item"><span class="legend-dot" style="background:var(--warning)"></span> RAM</span>
+                            <span class="legend-item"><span class="legend-dot" style="background:var(--info)"></span> Disk I/O</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="resourceChart" height="120"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Page -->
+            <div id="page-services" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Системные сервисы</h3>
+                        <div class="card-actions">
+                            <input type="text" id="serviceSearch" placeholder="Поиск сервиса..." class="input-search">
+                            <button class="btn-secondary" onclick="loadServices()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 4 23 10 17 10"/>
+                                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                                </svg>
+                                Обновить
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table" id="servicesTable">
+                            <thead>
+                                <tr>
+                                    <th>Сервис</th>
+                                    <th>Статус</th>
+                                    <th>Описание</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="servicesBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Processes Page -->
+            <div id="page-processes" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Процессы</h3>
+                        <div class="card-actions">
+                            <input type="text" id="processSearch" placeholder="Поиск..." class="input-search">
+                            <button class="btn-secondary" onclick="loadProcesses()">Обновить</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table" id="processesTable">
+                            <thead>
+                                <tr>
+                                    <th>PID</th>
+                                    <th>Имя</th>
+                                    <th>Пользователь</th>
+                                    <th>CPU %</th>
+                                    <th>RAM %</th>
+                                    <th>Статус</th>
+                                    <th>Действие</th>
+                                </tr>
+                            </thead>
+                            <tbody id="processesBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Files Page -->
+            <div id="page-files" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Файловый менеджер</h3>
+                        <div class="card-actions">
+                            <div class="breadcrumb" id="fileBreadcrumb">/</div>
+                            <button class="btn-secondary" onclick="createDirectory()">+ Папка</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Имя</th>
+                                    <th>Размер</th>
+                                    <th>Изменён</th>
+                                    <th>Права</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="filesBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Firewall Page -->
+            <div id="page-firewall" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>UFW Firewall</h3>
+                        <button class="btn-secondary" onclick="loadFirewall()">Обновить</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="firewall-add-rule">
+                            <select id="fwAction" class="input-select">
+                                <option value="allow">Разрешить</option>
+                                <option value="deny">Запретить</option>
+                            </select>
+                            <input type="number" id="fwPort" placeholder="Порт" class="input-small">
+                            <select id="fwProto" class="input-select">
+                                <option value="tcp">TCP</option>
+                                <option value="udp">UDP</option>
+                                <option value="any">Любой</option>
+                            </select>
+                            <input type="text" id="fwIP" placeholder="IP (any)" class="input-small">
+                            <button class="btn-primary" onclick="addFirewallRule()">Добавить правило</button>
+                        </div>
+                        <pre class="terminal-output" id="firewallOutput">Загрузка...</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logs Page -->
+            <div id="page-logs" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Системные логи</h3>
+                        <div class="card-actions">
+                            <select id="logSelect" class="input-select" onchange="loadLogs()">
+                                <option value="syslog">syslog</option>
+                                <option value="auth.log">auth.log</option>
+                                <option value="kern.log">kern.log</option>
+                                <option value="nginx">nginx</option>
+                            </select>
+                            <input type="number" id="logLines" value="200" class="input-small" onchange="loadLogs()">
+                            <button class="btn-secondary" onclick="loadLogs()">Обновить</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <pre class="terminal-output" id="logOutput">Загрузка...</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Page -->
+            <div id="page-users" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Пользователи панели</h3>
+                        <button class="btn-primary" onclick="showCreateUserModal()">+ Добавить</button>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Имя</th>
+                                    <th>Роль</th>
+                                    <th>Создан</th>
+                                    <th>Последний вход</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Updates Page -->
+            <div id="page-updates" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Обновления системы</h3>
+                        <button class="btn-primary" onclick="checkForUpdates()">Проверить обновления</button>
+                    </div>
+                    <div class="card-body">
+                        <div id="updatesList">Нажмите "Проверить обновления"</div>
+                        <button class="btn-primary" id="installUpdatesBtn" style="display:none;margin-top:16px" onclick="installUpdatesFromPage()">
+                            Установить все обновления
+                        </button>
+                        <pre class="terminal-output" id="updateOutput" style="display:none"></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audit Page -->
+            <div id="page-audit" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Журнал аудита</h3>
+                        <button class="btn-secondary" onclick="loadAudit()">Обновить</button>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Время</th>
+                                    <th>Пользователь</th>
+                                    <th>Действие</th>
+                                    <th>Детали</th>
+                                    <th>IP</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="page-settings" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Настройки</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="settings-section">
+                            <h4>Сменить пароль</h4>
+                            <div class="form-group">
+                                <label>Текущий пароль</label>
+                                <input type="password" id="currentPass" class="input-field">
+                            </div>
+                            <div class="form-group">
+                                <label>Новый пароль</label>
+                                <input type="password" id="newPass" class="input-field">
+                            </div>
+                            <div class="form-group">
+                                <label>Подтверждение</label>
+                                <input type="password" id="confirmPass" class="input-field">
+                            </div>
+                            <button class="btn-primary" onclick="changePassword()">Сменить пароль</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay" style="display:none">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Подтверждение</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer" id="modalFooter"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
